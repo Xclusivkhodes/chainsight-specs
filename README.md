@@ -21,9 +21,26 @@ Instead of floating a wall of text in front of your face, **ChainSight** puts re
   - **Lens Studio 5.25+ does not have a Linux build**, so Lens Studio Interactive Preview, CLAD via Lens Studio MCP, LEAF execution in preview, and the <2-minute YouTube preview recording **have not been run yet**. No preview screenshots or videos have been faked.
   - Follow `devpost/clad-build-prompt.md` on Windows 11 or macOS 12+ to open `ChainSight.esproj` in Lens Studio 5.25+, let CLAD assemble the 3D virtual rear-wheel stand and wire the scene, run LEAF tests, and record the YouTube demo video.
 
+## Visual Direction & Design Comps (Pre-Lens Studio)
+Before assembling the scene in Lens Studio on Windows/macOS, the complete optical visual direction lives in `design/visual-direction.md` ("Optical Mechanic's Sightline") with labeled design comps composited over a freely licensed outdoor drivetrain photograph (`design/sources.md`):
+- `design/comps/00-visual-system-sheet.png` — Additive-safe palette (L ≥ 0.60), typography at 80 cm, 37° × 32° FOV envelope, all 5 callout geometries, and Do/Avoid optical rules.
+- `design/comps/01-awaiting-scan.png` — State 1: Awaiting Scan (`Scan Drivetrain` pinch target, zero step clutter).
+- `design/comps/02-step-3-s-curve.png` — State 2: Active Step (Step 3 luminous emerald S-curve through both jockey wheels + right-side Control Cluster).
+- `design/comps/03-why-tip-expanded.png` — State 3: On-Demand `Why?` technique tip expanded.
+- `design/comps/04-off-view-gaze-cue.png` — State 4: Off-View gaze return chevron (>25° away) + cooldown chime indicator.
+- `design/comps/05-complete.png` — State 5: Completion confirmation with part callouts cleared and `Start Over` target.
+
+> **Note:** These stills are **design comps**, not Lens Studio Interactive Preview captures. Lens Studio 5.25+ does not run on Linux, so live preview verification remains blocked until opened on Windows 11 or macOS 12+.
+
 ## Repo Layout
 ```
 ChainSight.esproj                      Lens Studio 5.25 SPECS project file
+design/
+  visual-direction.md                  Optical visual direction, tokens, FOV & state spec
+  sources.md                           Background photograph source & license record
+  render-comps.mjs                     Headless Chrome comp renderer
+  assets/                              Freely licensed real drivetrain photo plate
+  comps/                               6 labeled PNG design comps (not Lens Studio previews)
 devpost/
   design-brief.md                      Full plan-lens AR design brief for CLAD
   clad-build-prompt.md                 Step-by-step Windows/macOS CLAD & preview runbook

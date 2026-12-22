@@ -1,0 +1,260 @@
+{
+  "lens": "ChainSight",
+  "targetPlatform": "SPECS",
+  "designBrief": "devpost/design-brief.md",
+  "scenarios": [
+    {
+      "id": "dc-1-launch-standin",
+      "doneCriterion": 1,
+      "title": "Launch shows virtual drivetrain stand and Scan Drivetrain button only",
+      "steps": [
+        {
+          "action": "waitFrames",
+          "frames": 5
+        },
+        {
+          "action": "assertEnabled",
+          "object": "VirtualDrivetrainStand",
+          "expected": true
+        },
+        {
+          "action": "assertEnabled",
+          "object": "ScanDrivetrainButton",
+          "expected": true
+        },
+        {
+          "action": "assertEnabled",
+          "object": "ControlsContainer",
+          "expected": false
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CalloutQuickRelease",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "dc-2-scan-locks-step-1",
+      "doneCriterion": 2,
+      "title": "Pinching Scan Drivetrain hides scan button and activates Step 1",
+      "steps": [
+        {
+          "action": "pinch",
+          "target": "ScanDrivetrainButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "ScanDrivetrainButton",
+          "expected": false
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CalloutQuickRelease",
+          "expected": true
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CalloutDerailleurCage",
+          "expected": false
+        },
+        {
+          "action": "assertTextContains",
+          "object": "StepCueText",
+          "expected": "1 / 5"
+        }
+      ]
+    },
+    {
+      "id": "dc-3-full-5-step-and-back",
+      "doneCriterion": 3,
+      "title": "Next Step advances through Steps 1-5 (including Step 3 S-curve) and Back reverses",
+      "steps": [
+        {
+          "action": "pinch",
+          "target": "ScanDrivetrainButton"
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CalloutDerailleurCage",
+          "expected": true
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CalloutJockeySCurve",
+          "expected": true
+        },
+        {
+          "action": "pinch",
+          "target": "BackButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CalloutDerailleurCage",
+          "expected": true
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CalloutWheelDropouts",
+          "expected": true
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CalloutBarrelAdjuster",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "dc-4-on-demand-tip",
+      "doneCriterion": 4,
+      "title": "Why? button toggles 1-line technique tip and auto-hides on step change",
+      "steps": [
+        {
+          "action": "pinch",
+          "target": "ScanDrivetrainButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "TipContainer",
+          "expected": false
+        },
+        {
+          "action": "pinch",
+          "target": "TipButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "TipContainer",
+          "expected": true
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "TipContainer",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "dc-5-off-view-gaze-cue",
+      "doneCriterion": 5,
+      "title": "Looking >25 degrees away reveals directional edge chevron; looking back hides it",
+      "steps": [
+        {
+          "action": "pinch",
+          "target": "ScanDrivetrainButton"
+        },
+        {
+          "action": "rotateCameraYawDeg",
+          "degrees": 40
+        },
+        {
+          "action": "waitFrames",
+          "frames": 3
+        },
+        {
+          "action": "assertAnyEnabled",
+          "objects": [
+            "LeftChevron",
+            "RightChevron",
+            "UpChevron",
+            "DownChevron"
+          ],
+          "expected": true
+        },
+        {
+          "action": "rotateCameraYawDeg",
+          "degrees": -40
+        },
+        {
+          "action": "waitFrames",
+          "frames": 3
+        },
+        {
+          "action": "assertAnyEnabled",
+          "objects": [
+            "LeftChevron",
+            "RightChevron",
+            "UpChevron",
+            "DownChevron"
+          ],
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "dc-6-completion-and-reset",
+      "doneCriterion": 6,
+      "title": "Completing Step 5 shows confirmation and Start Over resets to Scan state",
+      "steps": [
+        {
+          "action": "pinch",
+          "target": "ScanDrivetrainButton"
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "pinch",
+          "target": "NextStepButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CompletionContainer",
+          "expected": true
+        },
+        {
+          "action": "pinch",
+          "target": "RestartButton"
+        },
+        {
+          "action": "assertEnabled",
+          "object": "ScanDrivetrainButton",
+          "expected": true
+        },
+        {
+          "action": "assertEnabled",
+          "object": "CompletionContainer",
+          "expected": false
+        }
+      ]
+    }
+  ]
+}

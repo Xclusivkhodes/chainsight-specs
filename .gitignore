@@ -1,0 +1,14 @@
+# Shipped by Lens Studio
+Cache/**
+PluginsUserPreferences/**
+Support/**
+BackUp/**
+Workspaces/**
+.vscode/
+/jsconfig.json
+.DS_Store
+*.lock
+
+# Local Node / test tooling
+node_modules/
+coverage/
